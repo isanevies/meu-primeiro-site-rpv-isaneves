@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ods 04</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Oswald:wght@400;500&family=Merriweather:wght@400;700&family=Public+Sans:wght@300;400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --header-height: 4.5rem;
+        }
+
+        body {
+            width: 100%;
+            overflow-x: hidden;
+            font-family: "Merriweather", serif;
+            line-height: 1.8;
+            margin-top: 20px;
+            background-color: #f9f9f9;
+        }
+
+        section {
+            padding-top: 4rem;
+            padding-bottom: 4rem;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        p, .card p, .teste4 p, #part1 {
+            font-family: "Merriweather", serif;
+        }
+
+        .card h1, .card h2, .card h3 {
+            font-family: "Public Sans", sans-serif;
+            font-weight: 600;
+            font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+            color: #032b44;
+            margin-bottom: 0.75rem;
+        }
+
+        .card p {
+            font-family: "Merriweather", serif;
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #222;
+        }
+
+        .final-image h2 {
+            font-family: "Playfair Display", serif;
+            font-weight: 700;
+            font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+            color: #001a3d;
+        }
+
+        .indice h1 {
+            font-family: "Oswald", sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        footer, footer p {
+            font-family: "Public Sans", sans-serif;
+            font-weight: 500;
+        }
+
+        header nav a {
+            font-family: "Public Sans", sans-serif;
+        }
+
+        /* HEADER RESPONSIVO */
+        header {
+            width: 100%;
+            background-color: #96caf1a1;
+            padding: 1rem 1.5rem;
+            position: absolute;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        #imgtitle {
+            max-width: 120px;
+            height: auto;
+            transition: transform 0.3s;
+        }
+
+        #imgtitle:hover {
+            transform: scale(1.1);
+        }
+
+        #title2 {
+            font-size: clamp(1rem, 2.5vw, 2rem);
+            color: white;
+            font-family: "Public Sans", sans-serif;
+            font-weight: 400;
+        }
+
+        /* Navegação Desktop */
+        nav {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        header nav a {
+            color: black;
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        header nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #032b44;
+            transition: width 0.3s;
+        }
+
+        header nav a:hover::after {
+            width: 100%;
+        }
+
+        header nav a:hover {
+            color: #033f70;
+        }
+
+        /* Menu Hambúrguer */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            width: 28px;
+            height: 3px;
+            background-color: #032b44;
+            transition: all 0.3s;
+            border-radius: 3px;
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Overlay quando menu está aberto */
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .overlay.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* HERO IMAGE */
+        .img {
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(109deg, rgba(149, 155, 165, 0.322) 15%, rgba(20, 25, 35, 0.096) 90%),
+                        url(Design\ sem\ nome\ \(5\).png) center/cover no-repeat;
+            position: relative;
+        }
+
+        #titulo {
+            font-size: clamp(2rem, 7vw, 7rem);
+            color: white;
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            font-family: "Public Sans", sans-serif;
+            text-align: center;
+            background: linear-gradient(90deg, #000000, #2b88f3, #4aa8de, #0680e4);
+            background-size: 300%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            opacity: 0;
+            animation: corGradient 6s ease-in-out infinite, fadeZoom 1.2s ease-out forwards;
+            padding: 0 1rem;
+        }
+
+        @keyframes corGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes fadeZoom {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        #title {
+            font-size: clamp(0.9rem, 2vw, 2rem);
+            color: rgb(204, 192, 167);
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: "Public Sans", sans-serif;
+            font-weight: 600;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        /* SECTIONS */
+        #oi {
+            font-family: "Public Sans", sans-serif;
+            text-align: center;
+            margin: 2rem 1rem;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+        }
+
+        /* CARDS SECTION */
+        section.cards {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 2rem;
+            padding: 4rem 1rem;
+            flex-wrap: wrap;
+        }
+
+        section.cards .card {
+            border-radius: 1rem;
+            padding: 2rem;
+            width: 100%;
+            max-width: 400px;
+            min-width: 280px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.5s, box-shadow 0.5s;
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        section.cards .card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgb(116, 188, 230);
+        }
+
+        #photo, #photo2, #photo3 {
+            width: 100%;
+            height: auto;
+            max-height: 400px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: block;
+            object-fit: cover;
+        }
+
+        /* TESTE4 E VIDEO */
+        .teste4 {
+            background-color: #96caf173;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 2rem auto;
+            width: 90%;
+            max-width: 1200px;
+            text-align: center;
+            box-shadow: 0 14px 28px rgba(0,0,0,0.22);
+        }
+
+        #vida {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(1.5rem, 3.5vw, 3rem);
+            color: #032b44;
+            margin-bottom: 1rem;
+        }
+
+        #part1 {
+            font-family: "Merriweather", serif;
+            font-size: clamp(0.9rem, 2.2vw, 1.4rem);
+            color: #072a40;
+            line-height: 1.8;
+        }
+
+        #paris {
+            display: inline-block;
+            margin-top: 1rem;
+            background-color: #000;
+            color: #fff;
+            padding: 0.7rem 1.5rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        #paris:hover {
+            background-color: #333;
+        }
+
+        .video {
+            width: 100%;
+            max-height: 60vh;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+
+        .video video {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        /* IMAGENS FINAIS */
+        .imagens-finais {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 2rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+            padding: 0 1rem;
+        }
+
+        .final-image {
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        .final-image img {
+            width: 100%;
+            max-width: 400px;
+            max-height: 500px;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .final-image h2 {
+            font-family: "Public Sans", sans-serif;
+            font-weight: 400;
+            font-size: clamp(1rem, 2vw, 1.6rem);
+            margin-top: 1rem;
+            color: #000;
+        }
+
+        /* DADOS GLOBAIS */
+        #dadosglobais {
+            text-align: center;
+            margin-top: 6rem;
+            font-family: "Public Sans", sans-serif;
+            font-size: clamp(2rem, 6vw, 5rem);
+            padding: 0 1rem;
+        }
+
+        .indice {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 4rem;
+            padding: 0 1rem;
+        }
+
+        .indice .card {
+            background: transparent !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            padding: 1rem !important;
+            min-width: auto !important;
+            width: auto !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .indice .card p {
+            display: block;
+            font-family: "Merriweather", serif;
+            font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+            color: #000000;
+            margin: 0.4rem 0 0;
+            opacity: 0.95;
+            text-align: center;
+            max-width: 220px;
+        }
+
+        .indice h1 {
+            font-family: "Oswald", sans-serif;
+            font-weight: 700;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: #000;
+            text-align: center;
+            transition: transform 260ms cubic-bezier(.2,.9,.2,1),
+                        box-shadow 260ms cubic-bezier(.2,.9,.2,1),
+                        color 200ms ease, opacity 260ms ease;
+            opacity: 1;
+        }
+
+        .indice h1:hover {
+            color: #a51919;
+            transform: translateY(-6px) scale(1.06);
+            text-shadow: 0 6px 18px rgba(255, 3, 3, 0.548),
+                         0 0 28px rgba(67,156,255,0.28);
+        }
+
+        /* TEXTO FINAL */
+        #textofinal {
+            background-color: #96caf1a4;
+            border-radius: 3rem;
+            padding: 3rem 2rem;
+            margin: 6rem auto;
+            width: 90%;
+            max-width: 1200px;
+            text-align: center;
+            box-shadow: 0 14px 28px rgba(0,0,0,0.22);
+        }
+
+        #textofinal h1 {
+            font-family: "Playfair Display", serif;
+            font-size: clamp(1.5rem, 3.5vw, 3rem);
+            color: #032b44;
+            margin-bottom: 1rem;
+        }
+
+        #textofinal h2 {
+            font-family: "Merriweather", serif;
+            font-size: clamp(0.9rem, 1.8vw, 1.6rem);
+            line-height: 1.8;
+            color: #222;
+        }
+
+        /* PROJETOS COMPATÍVEIS */
+        #letraboll {
+            font-family: "Public Sans", sans-serif;
+            text-align: center;
+            margin-top: 6rem;
+            font-size: clamp(1.8rem, 4vw, 3.5rem);
+            padding: 0 1rem;
+        }
+
+        #bolas {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 3rem;
+            justify-content: center;
+            align-items: flex-start;
+            margin: 4rem auto;
+            padding: 0 1rem;
+        }
+
+        #bolas img {
+            width: clamp(150px, 25vw, 280px);
+            height: clamp(150px, 25vw, 280px);
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+        }
+
+        #escritasball {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            padding: 0 1rem;
+        }
+
+        #ballsescrita {
+            display: block;
+            color: #000000;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-decoration: none;
+            background-color: rgba(230, 240, 240, 0.753);
+            width: 100%;
+            max-width: 400px;
+            transition: 0.3s;
+            text-align: left;
+        }
+
+        #ballsescrita:hover {
+            background-color: rgba(200, 230, 230, 0.9);
+        }
+
+        /* IMPLEMENTAÇÃO */
+        #implementar {
+            font-family: "Public Sans", sans-serif;
+            text-align: center;
+            margin-top: 6rem;
+            font-size: clamp(1.8rem, 4vw, 3.5rem);
+            padding: 0 1rem;
+        }
+
+        #implementar:hover {
+            background-color: #96caf180;
+            transition: 0.5s;
+            border-radius: 3rem;
+        }
+
+        .implementation-container {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+            margin: 4rem auto;
+            max-width: 1200px;
+            padding: 0 1rem;
+        }
+
+        .implementation-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .implementation-item img {
+            width: 100%;
+            max-width: 150px;
+            height: auto;
+        }
+
+        .implementation-item h2 {
+            flex: 1;
+            min-width: 250px;
+            color: #000000;
+            padding: 1.5rem;
+            border-radius: 3rem;
+            background-color: rgba(230, 240, 240, 0.753);
+            font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+        }
+
+       
+        #esse {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4rem;
+            margin: 6rem auto;
+            padding: 0 1rem;
+            max-width: 1400px;
+        }
+
+        #textoesse {
+            flex-basis: 100%;
+            width: 100%;
+            text-align: center;
+            font-family: "Public Sans", sans-serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            color: #032b44;
+            margin-bottom: 2rem;
+        }
+
+        .ods-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .ods-item img {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            aspect-ratio: 1/1;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .ods-item a {
+            font-family: "Public Sans", sans-serif;
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            color: #032b44;
+            text-decoration: none;
+            text-align: center;
+            padding: 1rem 1.5rem;
+            background-color: rgba(150, 202, 241, 0);
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .ods-item a:hover {
+            background-color: rgba(150, 202, 241, 0.158);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #96caf1b7;
+            text-align: center;
+            padding: 2rem;
+            font-family: "Oswald", sans-serif;
+            margin-top: 4rem;
+        }
+
+        /* RESPONSIVO - TABLETS (max-width: 992px) */
+        @media (max-width: 992px) {
+            header {
+                padding: 1rem 1.5rem;
+            }
+
+            nav {
+                gap: 1.5rem;
+            }
+
+            header nav a {
+                font-size: 0.95rem;
+            }
+
+            #title2 {
+                font-size: 1rem;
+            }
+        }
+
+        /* RESPONSIVO - MOBILE (max-width: 768px) */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                max-width: 300px;
+                height: 100vh;
+                background-color: #96caf1f5;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 2rem;
+                transition: right 0.4s ease;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+            }
+
+            nav.active {
+                right: 0;
+            }
+
+            header nav a {
+                font-size: 1.2rem;
+                padding: 1rem;
+                width: 80%;
+                text-align: center;
+            }
+
+            header nav a::after {
+                display: none;
+            }
+
+            header nav a:hover {
+                background-color: rgba(255,255,255,0.3);
+                border-radius: 8px;
+            }
+
+            #title2 {
+                display: none;
+            }
+
+            #imgtitle {
+                max-width: 60px;
+            }
+
+            #titulo {
+                top: 35%;
+            }
+
+            #title {
+                bottom: 15%;
+            }
+
+            .implementation-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .implementation-item img {
+                max-width: 100px;
+            }
+        }
+
+        /* RESPONSIVO - MOBILE PEQUENO (max-width: 480px) */
+        @media (max-width: 480px) {
+            header {
+                padding: 0.8rem 1rem;
+            }
+
+            #imgtitle {
+                max-width: 40px;
+            }
+
+            nav {
+                width: 80%;
+            }
+
+            .menu-toggle span {
+                width: 25px;
+            }
+
+            section.cards .card {
+                min-width: 100%;
+            }
+
+            .indice {
+                gap: 2rem;
+            }
+
+            #bolas img {
+                width: clamp(120px, 40vw, 200px);
+                height: clamp(120px, 40vw, 200px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .indice h1,
+            .indice h1:hover {
+                transition: none;
+                transform: none;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-container">
+            <div class="header-left">
+                <img id="imgtitle" src="Rio-POmba-Valley-removebg-preview.png" alt="RPV Logo">
+                <h5 id="title2">Meu primeiro site RPV</h5>
+            </div>
+
+            <button class="menu-toggle" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav>
+                <a href="#oi">O que é educação</a>
+                <a href="#dadosglobais">Dados</a>
+                <a href="#letraboll">Projetos Compatíveis</a>
+                <a href="#implementar">Implementação</a>
+                <a href="#esse">conheça sobre</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="overlay"></div>
+
+    <div class="img">
+        <h1 id="titulo">A educação é o futuro</h1>
+        <h1 id="title">ODS4: Uma educação equitativa, inclusiva e de qualidade</h1>
+    </div>
+
+    <br><br><br>
+
+    <h1 id="oi">O que é a educação?</h1>
+
+    <section class="cards" id="cards">
+        <div class="card">
+            <h1 id="frasecard1">Informal</h1>
+            <img id="photo" src="pexels-vika-glitter-392079-1094072.jpg" alt="Educação Informal">
+            <p id="frasecard2">A educação informal é o tipo de aprendizado que acontece fora das escolas e sem seguir um currículo ou regras formais. Ela ocorre naturalmente no dia a dia, por meio da família, amigos, mídia, trabalho, convivência social e experiências pessoais.</p>
+        </div>
+
+        <div class="card">
+            <h1 id="frasecard3">Formal</h1>
+            <img id="photo2" src="pexels-max-fischer-5212345.jpg" alt="Educação Formal">
+            <p id="frasecard4">A educação formal é o processo de aprendizagem sistemático e estruturado, com professores, séries, avaliações e certificados, que visa o desenvolvimento intelectual, social e profissional do estudante.</p>
+        </div>
+
+        <div class="card">
+            <h1 id="farsecard5">Educação EAD</h1>
+            <img id="photo3" src="pexels-julia-m-cameron-4145153.jpg" alt="Educação EAD">
+            <p id="frasecard6">A Educação a Distância (EAD) é uma modalidade de ensino em que professores e alunos não estão no mesmo espaço físico, utilizando recursos tecnológicos (como internet, videoaulas, plataformas virtuais e materiais digitais) para ensinar e aprender.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="teste4">
+            <h1 id="vida">A educação e como ela atua no nosso cotidiano</h1>
+            <h2 id="part1">
+                A educação é a força que vai muito além da escola. É a chave mestra que abre novas oportunidades, transforma seus caminhos profissionais e pessoais. E controi um futuro melhor para todos.
+            </h2>
+            <a id="paris" href="https://youtu.be/LxEjBAXkMew?sitR93YhVBoQVRTcNH" target="_blank">Descubra Como</a>
+        </div>
+
+        <div class="video">
+            <video width="100%" height="auto" controls muted loop playsinline>
+                <source src="3678329-uhd_4096_2160_25fps.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <div class="imagens-finais">
+            <div class="final-image">
+                <img src="citacoes-malala.jpg" alt="Malala Yousafzai">
+                <h2>"Uma criança, um professor, um livro, uma caneta pode mudar o mundo."</h2>
+                <p>MALALA YOUSAFZAI</p>
+            </div>
+
+            <div class="final-image">
+                <img src="Paulo_Freire_1977.jpg" alt="Paulo Freire">
+                <h2>"Se a educação sozinha não transforma a sociedade, sem ela tampouco a sociedade muda."</h2>
+                <p>PAULO FREIRE</p>
+            </div>
+
+            <div class="final-image">
+                <img src="OIP.webp" alt="Sonia Guimarães">
+                <h2>"Minha vida é quebrar barreiras."</h2>
+                <p>SONIA GUIMARÃES</p>
+            </div>
+        </div>
+
+        <h1 id="dadosglobais">Dados globais</h1>
+        <section class="indice">
+            <div class="card">
+                <h1>617M</h1>
+                <p>jovens sem competências básicas.</p>
+            </div>
+
+            <div class="card">
+                <h1>244M</h1>
+                <p>crianças e jovens fora da escola.</p>
+            </div>
+
+            <div class="card">
+                <h1>251M</h1>
+                <p>Crianças e jovens não tem acesso a educação formal.</p>
+            </div>
+
+            <div class="card">
+                <h1>771M</h1>
+                <p>adultos analfabetos no mundo.</p>
+            </div>
+        </section>
+
+        <div id="textofinal">
+            <h1>O que é a ODS4?</h1>
+            <h2>A ODS 4 (Objetivo de Desenvolvimento Sustentável 4) faz parte da Agenda 2030 da ONU e tem como meta assegurar educação inclusiva, equitativa e de qualidade para todos. Ela busca garantir oportunidades de aprendizado ao longo da vida, desde a educação infantil até o ensino superior, promovendo a igualdade de acesso e melhoria na formação de professores, escolas e métodos de ensino.</h2>
+        </div>
+
+        <h1 id="letraboll">Projetos que ajudam na ODS4</h1>
+        
+        <div id="bolas">
+            <img src="ChatGPT Image 5 de nov. de 2025, 18_00_00.png" alt="Rio Pomba Valley">
+            <img src="ChatGPT Image 5 de nov. de 2025, 18_03_48.png" alt="Polo Audiovisual">
+            <img src="ChatGPT Image 5 de nov. de 2025, 18_28_28.png" alt="Junior Achievement">
+        </div>
+
+        <div id="escritasball">
+            <a id="ballsescrita" href="https://youtu.be/k4fz-j297PM" target="_blank">O projeto Rio Pomba Valley é uma iniciativa voltada para o fortalecimento do ecossistema de inovação, tecnologia e empreendedorismo na região da Zona da Mata Mineira. Seu objetivo é conectar universidades, empresas, startups, instituições públicas e a comunidade, promovendo o desenvolvimento econômico sustentável e a geração de oportunidades. O projeto busca transformar a região em um polo de inovação, estimulando a criação de novos negócios e soluções que contribuam para o progresso local e regional.</a>
+
+            <a id="ballsescrita" href="https://youtu.be/GyjP1L7eeQ8" target="_blank">O Polo Audiovisual de Minas Gerais é uma iniciativa voltada para o fortalecimento da produção cultural e criativa no estado. Criado para impulsionar o cinema, a TV, os games e as novas mídias, o polo incentiva a formação de profissionais, a geração de empregos e o desenvolvimento econômico da região. Além disso, promove parcerias entre produtores, universidades e empresas, tornando Minas um importante centro de inovação e referência no audiovisual brasileiro.</a>
+
+            <a id="ballsescrita" href="https://youtu.be/a-rLy1ztcgo" target="_blank">A Junior Achievement Minas Gerais é uma organização dedicada a inspirar e preparar jovens para o futuro do trabalho e da vida. Por meio de programas educativos, estimula o empreendedorismo, a educação financeira e o pensamento crítico. Seus projetos aproximam escolas e empresas, proporcionando experiências práticas que ajudam estudantes a compreender o mercado e desenvolver habilidades essenciais. A instituição atua formando líderes inovadores e cidadãos mais conscientes, contribuindo para a socioeconomia de Minas Gerais.</a>
+        </div>
+
+        <h1 id="implementar">Como podemos implementar ou ajudar na implementação da ODS 4:</h1>
+
+        <div class="implementation-container">
+            <div class="implementation-item">
+                <img src="training.png" alt="Treinamento">
+                <h2>Na escola ou comunidade: Promover projetos de leitura e reforço escolar para alunos com dificuldades. Organizar campanhas de doação de livros e materiais escolares. Criar espaços de estudo e aprendizado acessíveis (como bibliotecas comunitárias). Valorizar a diversidade, promovendo inclusão de alunos com deficiência, diferenças culturais ou sociais.</h2>
+            </div>
+
+            <div class="implementation-item">
+                <img src="reading-book.png" alt="Leitura">
+                <h2>Em casa e no dia a dia: Incentivar a leitura desde cedo, lendo para as crianças e disponibilizando livros em casa. Apoiar a educação contínua, incentivando cursos online, workshops e aprendizado ao longo da vida. Valorizar a educação como um direito fundamental, defendendo políticas públicas que garantam acesso à educação de qualidade para todos.</h2>
+            </div>
+
+            <div class="implementation-item">
+                <img src="court.png" alt="Governo">
+                <h2>Como governo ou instituição: Investir em formação de professores e infraestrutura escolar. Garantir acesso à internet e equipamentos para alunos de baixa renda. Criar políticas de inclusão para pessoas com deficiência, jovens e adultos fora da escola. Ampliar programas de bolsas e incentivos à permanência estudantil.</h2>
+            </div>
+        </div>
+
+        <section id="esse">
+            <h1 id="textoesse">Gostou? e gostaria de saber mais sobre as ODS.</h1>
+            
+            <div class="ods-item">
+                <img src="ods4.png" alt="ODS 4">
+                <a href="https://youtu.be/kkFSrsCdeEY" target="_blank">ODS4 EDUCAÇÃO PARA TODOS</a>
+            </div>
+
+            <div class="ods-item">
+                <img src="hoot2.png" alt="Quiz ODS">
+                <a href="https://create.kahoot.it/share/ods-4-educacao-de-qualidade-para-todos/0fd19666-932a-4fc7-bbe5-8460ece81a3f" target="_blank">QUIZ ODS4</a>
+            </div>
+
+            <div class="ods-item">
+                <img src="ods_.png" alt="Todas as ODS">
+                <a href="https://gtagenda2030.org.br/ods/" target="_blank">CONHEÇA TODAS AS ODS</a>
+            </div>
+        </section>
+
+    </section>
+
+    <footer>
+        <p>© 2025 - A educação é o futuro</p>
+        <p> feito por: Isabelly Vitoria Neves Cordeiro </p>
+    </footer>
+
+    <script>
+        // Script para menu hambúrguer
+        const menuToggle = document.querySelector('.menu-toggle');
+        const nav = document.querySelector('nav');
+        const overlay = document.querySelector('.overlay');
+        const navLinks = document.querySelectorAll('nav a');
+
+        // Abrir/fechar menu
+        menuToggle.addEventListener('click', () => {
+            menuToggle.classList.toggle('active');
+            nav.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+        });
+
+        // Fechar menu ao clicar no overlay
+        overlay.addEventListener('click', () => {
+            menuToggle.classList.remove('active');
+            nav.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+
+        // Fechar menu ao clicar em um link
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menuToggle.classList.remove('active');
+                nav.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Fechar menu ao redimensionar para desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768) {
+                menuToggle.classList.remove('active');
+                nav.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Auto play/pause do vídeo conforme visibilidade
+        const video = document.querySelector('.video video');
+        if (video) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        video.play();
+                    } else {
+                        video.pause();
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            observer.observe(video);
+        }
+
+        // Revela os números/títulos da seção .indice quando entram na viewport
+        (function () {
+            const items = document.querySelectorAll('.indice h1');
+            if (!items.length) return;
+
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    } else {
+                        entry.target.classList.remove('is-visible');
+                    }
+                });
+            }, { threshold: 0.35 });
+
+            items.forEach(el => io.observe(el));
+        })();
+    </script>
+
+</body>
+</html>
